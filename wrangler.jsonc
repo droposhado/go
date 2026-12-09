@@ -5,5 +5,9 @@
   "compatibility_date": "2026-12-09",
   // Com custom_domain: true, o Wrangler cria o registro DNS e o certificado no deploy.
   "routes": [{ "pattern": "go.seudominio.com", "custom_domain": true }],
+  // Gera build/tailwind.css antes do dev e do deploy.
+  "build": { "command": "npm run build:css", "watch_dir": "src" },
+  // Importa o CSS gerado como string, para embutir no HTML.
+  "rules": [{ "type": "Text", "globs": ["**/*.css"], "fallthrough": true }],
   "observability": { "enabled": true }
 }
