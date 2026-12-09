@@ -88,16 +88,28 @@ por exemplo `go.seudominio.com/minhacli/internal/foo`.
 O tema escuro entra sozinho quando o sistema está em modo escuro. Para mudar
 cores, edite as variáveis `--color-*` em `src/styles.css`.
 
-O `wrangler dev` e o `wrangler deploy` rodam `npm run build:css` antes de
-subir o Worker (veja `build` em `wrangler.jsonc`). O Wrangler importa o CSS
-gerado como texto (veja `rules`) e o Worker o coloca num `<style>` em cada
-página. Para gerar o CSS à mão:
+O `wrangler dev` e o `wrangler deploy` geram o CSS com o `tailwindcss` antes
+de subir o Worker (veja `build` em `wrangler.jsonc`). O comando não depende de
+npm nem de Bun, mas precisa que o Wrangler seja chamado pelo gerenciador de
+pacotes (`npm run`, `npx`, `bun run`, `bunx`), que põe `node_modules/.bin` no
+PATH. Um `wrangler` instalado globalmente não encontra o `tailwindcss`.
+
+O Wrangler importa o CSS gerado como texto (veja `rules`) e o Worker o coloca
+num `<style>` em cada página. Para gerar o CSS à mão:
 
 ```bash
 npm run build:css
 ```
 
 ## Comandos
+
+Os comandos abaixo usam npm. Com Bun, troque `npm install` por `bun install`,
+`npm run` por `bun run` e `npx` por `bunx`.
+
+O Wrangler precisa do Node.js 22.12 ou mais novo, mesmo se você usa Bun. Sem
+Node, o `wrangler dev` sobe, mas responde 503 a todas as requisições: o
+Miniflare não consegue encaminhar requisições quando roda dentro do Bun. O
+`wrangler deploy` funciona só com Bun.
 
 Instalar as dependências:
 
