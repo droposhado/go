@@ -241,3 +241,8 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,linux,macos,vim,node,astro
+
+### Cloudflare Worker ###
+.wrangler/
+.dev.vars*
+/build/
