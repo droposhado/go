@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "go-vanity",
+  "main": "./src/index.ts",
+  "compatibility_date": "2026-12-09",
+  // Com custom_domain: true, o Wrangler cria o registro DNS e o certificado no deploy.
+  "routes": [{ "pattern": "go.seudominio.com", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
