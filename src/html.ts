@@ -97,9 +97,9 @@ function header(inner: string): string {
 
 function cmdBlock(cmd: string, badge?: string): string {
   const b = badge ? `<span class="badge badge-sm badge-soft badge-info shrink-0 font-bold">${esc(badge)}</span>` : "";
-  return `<div class="mb-2 flex items-center gap-2 rounded-field bg-neutral py-2 pr-2 pl-3 text-sm text-neutral-content">
+  return `<div class="mb-2 flex items-center gap-2 rounded-field bg-neutral py-2 pr-2 pl-4 text-sm text-neutral-content">
         <code class="min-w-0 flex-1 overflow-x-auto font-mono whitespace-nowrap">${esc(cmd)}</code>${b}
-        <button type="button" class="btn btn-xs shrink-0 min-w-18 border-base-300 bg-base-100 font-normal" data-copy="${esc(cmd)}">Copiar</button>
+        <button type="button" class="btn btn-xs btn-primary shrink-0 min-w-18 font-medium" data-copy="${esc(cmd)}">Copiar</button>
       </div>`;
 }
 
@@ -114,7 +114,7 @@ function moduleDetails(name: string, mod: Module, subpath = ""): string {
       </div>`;
 }
 
-const CARD = "card card-border border-base-300 bg-base-100 shadow-sm";
+const CARD = "card bg-base-100";
 
 /** Página inicial: lista todos os módulos não ocultos, por nome. */
 export function indexPage(): string {
@@ -122,7 +122,7 @@ export function indexPage(): string {
     .filter(([, mod]) => !mod.hidden)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(
-      ([name, mod]) => `    <article class="${CARD} transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      ([name, mod]) => `    <article class="${CARD} transition duration-200 hover:-translate-y-0.5">
       <div class="card-body gap-0 p-6">
       <h2 class="mb-2 text-xl font-bold break-all"><a class="${LINK}" href="/${esc(name)}">${esc(importPath(name))}</a></h2>
       ${moduleDetails(name, mod)}

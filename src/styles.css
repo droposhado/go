@@ -7,23 +7,32 @@
   themes: false;
 }
 
-/* Tema claro: mesmas cores da página original. */
+/* Fonte do tema Stone: usa a Inter se estiver instalada no sistema. */
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Cores do tema Stone (https://astro-theme-stone.vercel.app/), que usa a
+   paleta stone do Tailwind. Cards com fundo stone-500/10 sobre stone-50,
+   sem borda e sem sombra; cantos grandes e botões em pílula. */
+
+/* Tema claro. */
 @plugin "daisyui/theme" {
   name: "goclaro";
   default: true;
   color-scheme: light;
-  --color-base-100: #ffffff;
-  --color-base-200: #f9fafb;
-  --color-base-300: #e5e7eb;
-  --color-base-content: #1f2937;
-  --color-primary: #007d9c;
+  --color-base-100: #edecea; /* card: stone-500/10 sobre stone-50 */
+  --color-base-200: #fafaf9; /* fundo: stone-50 */
+  --color-base-300: #e4e4e2; /* divisórias: stone-900/10 sobre stone-50 */
+  --color-base-content: #0c0a09; /* texto: stone-950 */
+  --color-primary: #57534e; /* links e botões: stone-600 */
   --color-primary-content: #ffffff;
-  --color-neutral: #f3f4f6;
-  --color-neutral-content: #1f2937;
-  --color-info: #0369a1;
-  --color-info-content: #e0f2fe;
-  --radius-box: 0.5rem;
-  --radius-field: 0.25rem;
+  --color-neutral: #fafaf9; /* blocos de comando: stone-50 */
+  --color-neutral-content: #0c0a09;
+  --color-info: #57534e; /* selo do vcs: stone-600 */
+  --color-info-content: #fafaf9;
+  --radius-box: 1.5rem;
+  --radius-field: 9999px;
   --radius-selector: 9999px;
   --border: 1px;
   --depth: 0;
@@ -35,18 +44,18 @@
   name: "goescuro";
   prefersdark: true;
   color-scheme: dark;
-  --color-base-100: #1e293b;
-  --color-base-200: #0f172a;
-  --color-base-300: #334155;
-  --color-base-content: #e5e7eb;
-  --color-primary: #5ac8e0;
-  --color-primary-content: #0f172a;
-  --color-neutral: #0b1220;
-  --color-neutral-content: #e5e7eb;
-  --color-info: #7dd3fc;
-  --color-info-content: #0c4a6e;
-  --radius-box: 0.5rem;
-  --radius-field: 0.25rem;
+  --color-base-100: #1c1918; /* card: stone-400/10 sobre stone-950 */
+  --color-base-200: #0c0a09; /* fundo: stone-950 */
+  --color-base-300: #201e1d; /* divisórias: stone-300/10 sobre stone-950 */
+  --color-base-content: #e7e5e4; /* texto: stone-200 */
+  --color-primary: #a8a29e; /* links e botões: stone-400 */
+  --color-primary-content: #0c0a09;
+  --color-neutral: #0c0a09; /* blocos de comando: stone-950 */
+  --color-neutral-content: #e7e5e4;
+  --color-info: #a8a29e; /* selo do vcs: stone-400 */
+  --color-info-content: #0c0a09;
+  --radius-box: 1.5rem;
+  --radius-field: 9999px;
   --radius-selector: 9999px;
   --border: 1px;
   --depth: 0;
