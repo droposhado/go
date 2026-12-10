@@ -5,6 +5,7 @@
   "scripts": {
     "build:css": "tailwindcss -i src/styles.css -o build/tailwind.css --minify",
     "dev": "wrangler dev",
+    "dev:bun": "bun --watch scripts/dev-bun.ts",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit"
   },

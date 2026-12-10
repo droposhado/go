@@ -106,10 +106,23 @@ npm run build:css
 Os comandos abaixo usam npm. Com Bun, troque `npm install` por `bun install`,
 `npm run` por `bun run` e `npx` por `bunx`.
 
-O Wrangler precisa do Node.js 22.12 ou mais novo, mesmo se você usa Bun. Sem
-Node, o `wrangler dev` sobe, mas responde 503 a todas as requisições: o
-Miniflare não consegue encaminhar requisições quando roda dentro do Bun. O
-`wrangler deploy` funciona só com Bun.
+O `wrangler dev` precisa do Node.js 22.12 ou mais novo. Sem Node, ele sobe,
+mas responde 503 a todas as requisições, porque o Miniflare não consegue
+encaminhar requisições quando roda dentro do Bun. O `wrangler deploy` funciona
+só com Bun.
+
+Para desenvolver só com Bun, sem Node, use:
+
+```bash
+bun run dev:bun
+```
+
+Ele gera o CSS e serve o Worker com o `Bun.serve` em `http://localhost:8787`
+(mude com `PORT=3000 bun run dev:bun`). O servidor reinicia quando algum
+arquivo `.ts` muda. Se você mudar só o `src/styles.css`, reinicie o servidor
+para regerar o CSS. Esse modo roda no Bun, não no workerd, o runtime do
+Cloudflare. Ele serve para ver as páginas, mas antes do deploy confira com o
+`wrangler dev` usando Node.
 
 Instalar as dependências:
 
